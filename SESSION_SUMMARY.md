@@ -38,7 +38,8 @@ For posterity — total elapsed project time from "repo exists" to "live on App 
 | 2026-11-07 | TestFlight install flow proven, posture-thresholds tuned, app icon shipped. |
 | 2026-11-17 | Untethered TestFlight install, audio-route guard, `WKScriptMessageHandlerWithReply` registration root-cause fix. |
 | 2026-11-21 | App Store collateral completed; app submitted for review at `1.1 (7)`. |
-| **2026-11-27** | **Approved. Live on the App Store.** First post-launch patch `1.1.1 (10)` submitted for review the same evening — status: Waiting for Review. |
+| **2026-11-27** | **Approved. Live on the App Store.** First post-launch patch `1.1.1 (10)` submitted for review the same evening. |
+| **2026-11-28** | **`1.1.1 (10)` approved** — under 24h update review turnaround. Posture gauge visual refresh now live. |
 
 ---
 
@@ -83,9 +84,13 @@ Looked like a version-string mismatch at first — the sidebar and top-level ite
 
 The `1.1.1` is what Apple's store listing will display and what users will see as the new version. No fix needed; nothing Frank entered was wrong. The version prompt accepted `1.1.1` and ASC is simply showing it inside its hierarchical UI. Noting here because it's worth remembering for future submissions when the sidebar label looks truncated.
 
+### 1.1.1 approved on 2026-11-28
+
+Under-24h update review turnaround. Posture gauge visual refresh is now the live App Store version. Marketing train stays on `1.1.1`; next TestFlight iteration will be `1.1.1 (11)` and the next App Store update needs `1.1.2` or higher.
+
 ### Your next steps
 
-1. [ ] **Watch App Store Connect for the 1.1.1 review outcome.** Update reviews typically turn around faster than first reviews — often in under 24 hours. Same three possible outcomes as before (In Review / Ready for Sale / Rejected).
+1. [x] ~~Watch App Store Connect for the 1.1.1 review outcome~~ — **approved 2026-11-28**.
 3. [ ] (Optional cleanup) The failed CI runs `46066100466` (1.1 (8) train-closed) and `46066492815` (first 1.1.1 (8) cert-cap) are harmless but visible in GitHub Actions history. If you want them deleted to keep the UI clean: `gh run delete 46066100466 && gh run delete 46066492815`.
 4. [ ] Keep an eye on the Distribution cert count in developer.apple.com — if we ship 1.1.2 and 1.1.3 soon, we'll hit the cap again. Revoke the "Created via API" cert from today (2027/11/27 expiration) once a newer one appears.
 5. [ ] Consider moving to a persisted `.p12` cert in CI (durable fix for the max-certs problem) — see "Longer-term" note in the commit message for `cf7846c`.
