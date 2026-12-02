@@ -39,7 +39,7 @@ For posterity — total elapsed project time from "repo exists" to "live on App 
 | 2026-11-17 | Untethered TestFlight install, audio-route guard, `WKScriptMessageHandlerWithReply` registration root-cause fix. |
 | 2026-11-21 | App Store collateral completed; app submitted for review at `1.1 (7)`. |
 | **2026-11-27** | **Approved. Live on the App Store.** First post-launch patch `1.1.1 (10)` submitted for review the same evening. |
-| **2026-11-28** | **`1.1.1 (10)` approved** — under 24h update review turnaround. Posture gauge visual refresh now live. |
+| **2026-11-28** | **`1.1.1 (10)` approved** — under 24h update review turnaround. Posture gauge visual refresh now live (store displays it as "1.1" — ASC version row mislabeled; see below). |
 
 ---
 
@@ -73,20 +73,23 @@ The 1.1 train is closed. The 1.1.1 train opened and all subsequent TestFlight it
 
 CFBundleVersion continues from `(7)` — Apple only requires uniqueness within a train, not reset per train, and continuity is easier to reason about operationally.
 
-### Submission completed, version label clarified
+### Submission completed — version row really was "1.1" (corrected 2026-12-01)
 
 ASC returned the "1 Item Submitted" confirmation and moved the submission to **Waiting for Review** with build 10 attached. Submission ID `4de2a8b2-264c-477c-8feb-7b46e7c3f870`.
 
-Looked like a version-string mismatch at first — the sidebar and top-level item label read `iOS App 1.1` rather than `1.1.1`. Resolved on inspection of the "Items Submitted" details page: **Apple groups versions by major.minor train in the sidebar/item label, and the actual submitted version appears beneath**. In this case the item reads:
+The sidebar/item label read `iOS App 1.1`, with `1.1.1 (10)` (the attached build) beneath it. At the time this was written off as ASC grouping by major.minor train. **That was wrong.** The ASC version row was genuinely created as `1.1`, and the public store listing displays the **ASC version row string**, not the binary's `CFBundleShortVersionString`.
 
-- Line 1: `iOS App 1.1` (the train, bold)
-- Line 2: `1.1.1 (10)` (the actual version, blue link)
+Verified 2026-12-01 via `https://itunes.apple.com/lookup?bundleId=com.lastmyle.upright` (us/gb/ca all identical):
 
-The `1.1.1` is what Apple's store listing will display and what users will see as the new version. No fix needed; nothing Frank entered was wrong. The version prompt accepted `1.1.1` and ASC is simply showing it inside its hierarchical UI. Noting here because it's worth remembering for future submissions when the sidebar label looks truncated.
+- `version`: **`1.1`**
+- `currentVersionReleaseDate`: `2026-11-28T19:38:13Z` (original `releaseDate`: 2026-11-23)
+- `releaseNotes`: the gauge visual-polish copy → the live build is 1.1.1 (10)
 
-### 1.1.1 approved on 2026-11-28
+Impact: cosmetic only — users get the correct build, but the store (and the device's Updates tab) shows "1.1", which made the update look like it never landed. Can't be renamed without a new submission. Lesson: in the "+ Version" prompt the version number must exactly match the build's `MARKETING_VERSION`; in the item label, the **bold line is the version row**, not a train grouping.
 
-Under-24h update review turnaround. Posture gauge visual refresh is now the live App Store version. Marketing train stays on `1.1.1`; next TestFlight iteration will be `1.1.1 (11)` and the next App Store update needs `1.1.2` or higher.
+### 1.1.1 (10) approved and live on 2026-11-28
+
+Under-24h update review turnaround; released automatically at 19:38 UTC the same day. Posture gauge visual refresh is the live App Store version (displayed as "1.1" — see above). Next TestFlight iteration will be `1.1.1 (11)` or later; the next App Store update should use **`1.1.2` for both the ASC version row and `MARKETING_VERSION`** — confirm the row label before submitting.
 
 ### Your next steps
 
