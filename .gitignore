@@ -5,3 +5,8 @@ DerivedData/
 node_modules/
 dist/
 .env
+
+# Local-only
+.env.local
+build/
+.claude/settings.local.json

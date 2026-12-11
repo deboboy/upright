@@ -1,4 +1,25 @@
-# Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27
+# Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27 / 2026-12-10
+
+## Session Resume — 2026-12-10 — branded splash screen (1.1.2 (11) → TestFlight)
+
+### What shipped
+
+- **Launch screen rebranded** (`ios/Upright/LaunchScreen.storyboard`). It was a solid dark navy (`#08111F`) while the app itself is light (`#f4f4f5`), so every cold launch flashed dark → light. It is now `#f4f4f5` with the three stacked posture dots (teal `#0d9488` / amber `#d97706` / rose `#e11d48`) centered, matching the app icon and the web app's `--good/--warn/--bad` tokens. The mark is a new `LaunchMark` image asset (40 × 135 pt, 1x/2x/3x).
+- **Animated native hand-off** (new `ios/Upright/SplashView.swift`, wired into `RootViewController`). It draws the same dots at exactly the launch image's position, so the switch from the system launch screen is invisible. When the WKWebView finishes loading, each dot pops in turn, top → bottom ("stay stacked"), then the overlay lifts and fades. Reduce Motion gets a plain 0.25 s crossfade. Shown for at least 0.5 s so a fast load doesn't flicker, closed after 3 s at most, and dismissed immediately on navigation failure. `RootViewController` and the web view background now use the same `#f4f4f5`.
+- **Launch-image color fix.** The first render made with ImageMagick was palette-indexed with only gAMA/cHRM chunks and no ICC profile. The system launch screen read it as a wider gamut, and the dots showed oversaturated (rose rendered as `246,0,66` instead of `225,29,72`). Re-rendered as RGBA PNG32 and embedded the sRGB ICC profile with `sips --embedProfile` (ImageMagick silently drops an sRGB profile on PNG write). Verified in the simulator: launch frame and native frame both sample exactly the brand values.
+- **Version bump to `1.1.2 (11)`.** The `1.1.1` train closed when `(10)` was approved, so pushing this change at `1.1.1 (10)` would have failed CI with ITMS-90186/90062.
+
+### Design source note
+
+The designer link (`appllama.io/r/ye2f7n`) was an onboarding-flow remix with a prompt to recreate another app's screens 1:1, not a splash design. We chose an original, Upright-branded splash instead. The Appllama skills (`npx skills add appllama/appllama-skills`) were installed to `.claude/skills/` (pinned in `skills-lock.json`) but not used: they target Expo/React Native, and Upright is UIKit + WKWebView. Their installer showed a Snyk MEDIUM warning on `appllama-usage` (2 issues; report at skills.sh/Appllama/appllama-skills). Remove them if they stay unused.
+
+### Your next steps
+
+1. [ ] Install `1.1.2 (11)` from TestFlight once CI finishes. **Delete the old app first**, because iOS caches launch screens and can keep showing the navy one.
+2. [ ] Cold-launch a few times, with Reduce Motion on and off (Settings → Accessibility → Motion).
+3. [ ] If it looks right, submit `1.1.2` for review. **Check that the ASC version row says `1.1.2`** before submitting (see the 1.1.1 version-label trap below).
+
+---
 
 ## Session Resume — 2026-11-27 — LIVE ON THE APP STORE
 

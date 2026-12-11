@@ -16,6 +16,7 @@
 		53762F88EC2159165F67447B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838FC7BEFBAC2A202C9D096F /* AppDelegate.swift */; };
 		78EB46A34FB649DD4F010553 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6CFAA2066A703CE332C31CC /* NativeBridge.swift */; };
 		8142DED3BF85D6249226C101 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA194AD8290E10697C57E0E /* RootViewController.swift */; };
+		A7D3C91E4B2F5E8A10C6D701 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D3C91E4B2F5E8A10C6D702 /* SplashView.swift */; };
 		B1202C7A8238826DC782F5A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6D1531516E2C9E09B5B33C3E /* Assets.xcassets */; };
 		BA689362D58EAE1596BFB31C /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C6396FDA9AD444C86B77BC3 /* WebKit.framework */; };
 		C61A2F5CF5C3F44DCA59B21C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C1EB13141B16290A69FAEE /* SceneDelegate.swift */; };
@@ -43,6 +44,7 @@
 		BAF5B05DB4808CA8E318908B /* Upright.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Upright.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C844CD6EC736DFFAF8E1F01F /* styles.css */ = {isa = PBXFileReference; lastKnownFileType = text; path = styles.css; sourceTree = "<group>"; };
 		CAA194AD8290E10697C57E0E /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
+		A7D3C91E4B2F5E8A10C6D702 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		D6CFAA2066A703CE332C31CC /* NativeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeBridge.swift; sourceTree = "<group>"; };
 		E2C1EB13141B16290A69FAEE /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -67,6 +69,7 @@
 				838FC7BEFBAC2A202C9D096F /* AppDelegate.swift */,
 				E2C1EB13141B16290A69FAEE /* SceneDelegate.swift */,
 				CAA194AD8290E10697C57E0E /* RootViewController.swift */,
+				A7D3C91E4B2F5E8A10C6D702 /* SplashView.swift */,
 				D6CFAA2066A703CE332C31CC /* NativeBridge.swift */,
 				9E181A027007CCF3248F99CF /* HeadphoneMotionAdapter.swift */,
 				9E0A426A7570F3699A1E07B4 /* MotionSample.swift */,
@@ -214,6 +217,7 @@
 				53762F88EC2159165F67447B /* AppDelegate.swift in Sources */,
 				C61A2F5CF5C3F44DCA59B21C /* SceneDelegate.swift in Sources */,
 				8142DED3BF85D6249226C101 /* RootViewController.swift in Sources */,
+				A7D3C91E4B2F5E8A10C6D701 /* SplashView.swift in Sources */,
 				78EB46A34FB649DD4F010553 /* NativeBridge.swift in Sources */,
 				4333FE2C66CBDC0995AE99E0 /* HeadphoneMotionAdapter.swift in Sources */,
 				04B775975AD6CBE95AF0E5BA /* MotionSample.swift in Sources */,
@@ -235,7 +239,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 7B4D6525KF;
 				ENABLE_PREVIEWS = YES;
@@ -251,7 +255,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lastmyle.upright;
@@ -275,7 +279,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -288,7 +292,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lastmyle.upright;
@@ -311,7 +315,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -327,7 +331,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lastmyle.upright;
@@ -351,7 +355,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 7B4D6525KF;
 				ENABLE_PREVIEWS = YES;
@@ -364,7 +368,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lastmyle.upright;
