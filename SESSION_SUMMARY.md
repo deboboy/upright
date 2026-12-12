@@ -1,6 +1,6 @@
 # Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27 / 2026-12-10 / 2026-12-11
 
-## Session Resume — 2026-12-11 — Welcome illustration redrawn (1.1.2 (12) → TestFlight)
+## Session Resume — 2026-12-11 — Welcome illustration redrawn; 1.1.2 (12) submitted for review
 
 ### What shipped
 
@@ -15,7 +15,23 @@ The "copy web" run-script phase (rsync of `../web/` into the bundle) didn't re-r
 ### Your next steps
 
 1. [ ] Install `1.1.2 (12)` from TestFlight (delete the app first to flush the cached launch screen) and check splash → Welcome.
-2. [ ] In App Store Connect, create the **`1.1.2`** version row (exact string), attach **build 12** (not 11), add What's New, and submit.
+2. [x] **Submitted `1.1.2 (12)` for App Review on 2026-12-11 (evening).** The ASC version row was created as exactly `1.1.2`, so the store should show 1.1.2 this time (no repeat of the 1.1.1 → "1.1" label trap). Build 12 didn't appear in "Add Build" until Apple finished processing it (upload completed 7:31:59 PM; the picker showed only build 11 a minute later).
+3. [ ] Watch for approval (1.1.1 took under 24h). Then confirm what's live with `curl -s "https://itunes.apple.com/lookup?bundleId=com.lastmyle.upright"`: `version` should be `1.1.2`, and `releaseNotes` should match the What's New text below.
+4. [ ] Before the next marketing update: the `1.1.2` train closes once this is approved, so the next upload needs `1.1.3` (or `1.2`) in both `Info.plist` and all 4 `MARKETING_VERSION` entries.
+
+### What's New text submitted
+
+> **A brighter first impression**
+>
+> • A new launch screen featuring Upright's stacked dots, with no more dark flash when the app opens.
+> • A smooth animated hand-off from launch into the app.
+> • A redesigned welcome screen illustration, now in color.
+>
+> Stay stacked. Stay focused.
+
+### Apple upload warning (no action yet)
+
+Build 12 uploaded with one warning: apps must be built with the iOS 27 SDK (Xcode 27+) starting April 2027. The workflow pins `latest-stable` Xcode, so it should switch automatically once Xcode 27 ships. Re-check before April 2027.
 
 ---
 
