@@ -101,6 +101,17 @@ body {
   color: #3f3f46;
 }
 
+/* Welcome art: neutral figure, AirPod motion waves in the posture colors. */
+.landing-visual .lv-body { fill: #d4d4d8; }
+.landing-visual .lv-skin { fill: #ececee; }
+.landing-visual .lv-skin-shade { fill: #e4e4e7; }
+.landing-visual .lv-hair { fill: #3f3f46; }
+.landing-visual .lv-waves { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.landing-visual .lv-good { stroke: var(--good); }
+.landing-visual .lv-warn { stroke: var(--warn); }
+.landing-visual .lv-bad { stroke: var(--bad); }
+.landing-visual .lv-pods { fill: #ffffff; stroke: #a1a1aa; stroke-width: 1.1; }
+
 .landing-copy {
   margin: 0 0 24px;
   text-align: center;

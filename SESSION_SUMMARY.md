@@ -1,4 +1,23 @@
-# Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27 / 2026-12-10
+# Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27 / 2026-12-10 / 2026-12-11
+
+## Session Resume — 2026-12-11 — Welcome illustration redrawn (1.1.2 (12) → TestFlight)
+
+### What shipped
+
+- **Splash verified on device** from TestFlight `1.1.2 (11)`: the three dots show, then hand off to the app.
+- **New Welcome-screen illustration** (`web/index.html`, `web/styles.css`). The old gray AirPods-only silhouette read as black-and-white after the colorful splash. A first pass that just tinted it (teal/amber/rose blobs) was rejected because it no longer looked like a head with AirPods. Redrawn as an inline SVG: a neutral-gray head-and-shoulders figure (deliberately no skin tone), white AirPods with stems in the ears, and motion waves radiating from each bud in `--good` → `--warn` → `--bad` (inner → outer). viewBox cropped to `30 22 180 150` so the figure fills the card.
+- **Build bumped to `1.1.2 (12)`** (same marketing version; train `1.1.2` is still open because it hasn't been approved yet).
+
+### Gotcha: incremental Xcode builds can skip the web copy
+
+The "copy web" run-script phase (rsync of `../web/` into the bundle) didn't re-run on an incremental local build, so the simulator kept showing stale HTML/CSS. CI is unaffected because it builds clean. Locally: clean build, or `rsync -a --delete web/ <App>.app/web/` and reinstall.
+
+### Your next steps
+
+1. [ ] Install `1.1.2 (12)` from TestFlight (delete the app first to flush the cached launch screen) and check splash → Welcome.
+2. [ ] In App Store Connect, create the **`1.1.2`** version row (exact string), attach **build 12** (not 11), add What's New, and submit.
+
+---
 
 ## Session Resume — 2026-12-10 — branded splash screen (1.1.2 (11) → TestFlight)
 
@@ -15,7 +34,7 @@ The designer link (`appllama.io/r/ye2f7n`) was an onboarding-flow remix with a p
 
 ### Your next steps
 
-1. [ ] Install `1.1.2 (11)` from TestFlight once CI finishes. **Delete the old app first**, because iOS caches launch screens and can keep showing the navy one.
+1. [x] ~~Install `1.1.2 (11)` from TestFlight~~ — done 2026-12-11; superseded by build 12. **Delete the old app first**, because iOS caches launch screens and can keep showing the navy one.
 2. [ ] Cold-launch a few times, with Reduce Motion on and off (Settings → Accessibility → Motion).
 3. [ ] If it looks right, submit `1.1.2` for review. **Check that the ASC version row says `1.1.2`** before submitting (see the 1.1.1 version-label trap below).
 
