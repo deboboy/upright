@@ -40,7 +40,7 @@ Build 12 uploaded with one warning: apps must be built with the iOS 27 SDK (Xcod
 
 ### Design source note
 
-The designer link (`appllama.io/r/ye2f7n`) was an onboarding-flow remix with a prompt to recreate another app's screens 1:1, not a splash design. We chose an original, Upright-branded splash instead. The Appllama skills (`npx skills add appllama/appllama-skills`) were installed to `.claude/skills/` (pinned in `skills-lock.json`) but not used: they target Expo/React Native, and Upright is UIKit + WKWebView. Their installer showed a Snyk MEDIUM warning on `appllama-usage` (2 issues; report at skills.sh/Appllama/appllama-skills). Remove them if they stay unused.
+The designer link (`appllama.io/r/ye2f7n`) was an onboarding-flow remix with a prompt to recreate another app's screens 1:1, not a splash design. We chose an original, Upright-branded splash instead. The Appllama skills (`npx skills add appllama/appllama-skills`) were installed to `.claude/skills/` (pinned in `skills-lock.json`) but not used: they target Expo/React Native, and Upright is UIKit + WKWebView. Their installer showed a Snyk MEDIUM warning on `appllama-usage` (2 issues; report at skills.sh/Appllama/appllama-skills). **Removed 2026-12-12** (`.claude/skills/appllama-*` and `skills-lock.json`), still unused.
 
 ### Your next steps
 
