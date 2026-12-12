@@ -1,6 +1,6 @@
 # Session Summary — 2026-06-21 / 2026-07-01 / 2026-11-07 / 2026-11-17 / 2026-11-21 / 2026-11-27 / 2026-12-10 / 2026-12-11
 
-## Session Resume — 2026-12-11 — Welcome illustration redrawn; 1.1.2 (12) submitted for review
+## Session Resume — 2026-12-11 / 12 — Welcome illustration redrawn; 1.1.2 (12) LIVE on the App Store
 
 ### What shipped
 
@@ -16,18 +16,12 @@ The "copy web" run-script phase (rsync of `../web/` into the bundle) didn't re-r
 
 1. [ ] Install `1.1.2 (12)` from TestFlight (delete the app first to flush the cached launch screen) and check splash → Welcome.
 2. [x] **Submitted `1.1.2 (12)` for App Review on 2026-12-11 (evening).** The ASC version row was created as exactly `1.1.2`, so the store should show 1.1.2 this time (no repeat of the 1.1.1 → "1.1" label trap). Build 12 didn't appear in "Add Build" until Apple finished processing it (upload completed 7:31:59 PM; the picker showed only build 11 a minute later).
-3. [ ] Watch for approval (1.1.1 took under 24h). Then confirm what's live with `curl -s "https://itunes.apple.com/lookup?bundleId=com.lastmyle.upright"`: `version` should be `1.1.2`, and `releaseNotes` should match the What's New text below.
+3. [x] **Approved and live 2026-12-12** (`currentVersionReleaseDate` 2026-12-12T18:56:23Z, about a day after submission). The iTunes lookup shows `version` 1.1.2 with the release notes below. Frank installed it from the App Store the same day.
 4. [ ] Before the next marketing update: the `1.1.2` train closes once this is approved, so the next upload needs `1.1.3` (or `1.2`) in both `Info.plist` and all 4 `MARKETING_VERSION` entries.
 
-### What's New text submitted
+### What's New text (live, per iTunes lookup)
 
-> **A brighter first impression**
->
-> • A new launch screen featuring Upright's stacked dots, with no more dark flash when the app opens.
-> • A smooth animated hand-off from launch into the app.
-> • A redesigned welcome screen illustration, now in color.
->
-> Stay stacked. Stay focused.
+> A new launch screen with Upright's stacked dots, a smooth animated hand-off into the app, and a redesigned, full-color welcome screen.
 
 ### Apple upload warning (no action yet)
 
@@ -96,6 +90,7 @@ For posterity — total elapsed project time from "repo exists" to "live on App 
 | 2026-11-21 | App Store collateral completed; app submitted for review at `1.1 (7)`. |
 | **2026-11-27** | **Approved. Live on the App Store.** First post-launch patch `1.1.1 (10)` submitted for review the same evening. |
 | **2026-11-28** | **`1.1.1 (10)` approved** — under 24h update review turnaround. Posture gauge visual refresh now live (store displays it as "1.1" — ASC version row mislabeled; see below). |
+| **2026-12-12** | **`1.1.2 (12)` live** — branded splash screen + full-color Welcome illustration. Submitted 2026-12-11, approved in about a day. |
 
 ---
 
